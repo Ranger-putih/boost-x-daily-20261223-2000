@@ -32,6 +32,7 @@ if (posts.length < 1 || posts.length > 4) {
 const statusPattern = /^https:\/\/x\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d+)$/;
 const handles = new Set<string>();
 const ids = new Set<string>();
+let previousId = 0n;
 for (const item of posts) {
   if (typeof item !== "string") fail(`entry is not a string: ${String(item)}`);
   const match = statusPattern.exec(item);
@@ -39,6 +40,11 @@ for (const item of posts) {
   handles.add(match[1].toLowerCase());
   if (ids.has(match[2])) fail(`status ${match[2]} listed twice`);
   ids.add(match[2]);
+  const numericId = BigInt(match[2]);
+  if (numericId < previousId) {
+    console.error("note: posts are not listed in posting order");
+  }
+  previousId = numericId;
 }
 if (handles.size !== 1) {
   fail(`posts come from ${handles.size} accounts, expected one`);

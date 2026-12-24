@@ -4,7 +4,7 @@
 ![rank](https://make.fun/badge/boost-x-daily-20261223-2000/Ranger-putih/boost-x-daily-20261223-2000/rank.svg)
 ![reward](https://make.fun/badge/boost-x-daily-20261223-2000/Ranger-putih/boost-x-daily-20261223-2000/reward.svg)
 
-Entry for the make.fun bounty at https://make.fun/bounty/boost-x-daily-20261223-2000
+Entry for the [make.fun bounty](https://make.fun/bounty/boost-x-daily-20261223-2000).
 
 Four quote posts on X, each answering a different @makefunai post from the
 bounty's pool, are listed in `POSTS.json`. `main.ts` (Node 22) validates the
